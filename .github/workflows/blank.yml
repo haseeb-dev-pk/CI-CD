@@ -32,5 +32,11 @@ jobs:
             - name: Component c
               run: echo "Component c"
 
+    produce-artifacts:
+        needs: [stage-component-a, stage-component-b, stage-component-c]
+        runs-on: ubuntu-latest
+        steps:
+            - name: Component c
+              run: echo "Component c"
 
         
