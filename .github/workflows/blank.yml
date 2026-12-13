@@ -36,8 +36,10 @@ jobs:
         needs: [stage-component-a, stage-component-b, stage-component-c]
         runs-on: ubuntu-latest
         steps:
-            - name: produce artifacts
-              run: echo "produce artifacts"
+            - name: Produce artifacts
+              run: |
+                echo "Producing artifacts"
+                exit 1
 
     Deploy-Application:
         needs: produce-artifacts
