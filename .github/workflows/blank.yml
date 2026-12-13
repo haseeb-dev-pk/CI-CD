@@ -1,0 +1,19 @@
+name: First Practice
+
+on:
+    push:
+        branches:
+            - main
+jobs:
+    starting-point:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Welcome Message
+              run: echo "Starting Here"
+
+    stage-component-a:
+        needs: starting-point
+        runs-on: ubuntu-latest
+        steps:
+            - name: Component A
+              run: echo "Component A"
