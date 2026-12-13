@@ -19,14 +19,14 @@ jobs:
               run: echo "Component A"
 
     stage-component-b:
-        needs: [starting-point, stage-component-a]
+        needs: starting-point
         runs-on: ubuntu-latest
         steps:
             - name: Component b
               run: echo "Component b"
 
     stage-component-c:
-        needs: [starting-point, stage-component-a, stage-component-b]
+        needs: starting-point
         runs-on: ubuntu-latest
         steps:
             - name: Component c
@@ -36,19 +36,7 @@ jobs:
         needs: [stage-component-a, stage-component-b, stage-component-c]
         runs-on: ubuntu-latest
         steps:
-            - name: produce artifacts
-              run: echo "produce artifacts"
+            - name: Component c
+              run: echo "Component c"
 
-    Deploy-Application:
-        needs: produce-artifacts
-        runs-on: ubuntu-latest
-        steps:
-            - name: Deploy Application
-              run: echo "Deploy Application"
-
-    Rolling-back:
-        needs: [produce-artifacts, Deploy-Application]
-        runs-on: ubuntu-latest
-        steps:
-            - name: Rolling back
-              run: echo "Rolling-back"
+        
