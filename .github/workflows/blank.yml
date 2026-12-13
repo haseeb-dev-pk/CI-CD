@@ -47,8 +47,10 @@ jobs:
               run: echo "Deploy Application"
 
     Rolling-back:
-        needs: produce-artifacts
+        needs: Deploy-Application
         runs-on: ubuntu-latest
+        if:
+            failure()
         steps:
             - name: Rolling back
               run: echo "Rolling-back"
