@@ -17,3 +17,20 @@ jobs:
         steps:
             - name: Component A
               run: echo "Component A"
+
+    stage-component-b:
+        needs: starting-point
+        runs-on: ubuntu-latest
+        steps:
+            - name: Component b
+              run: echo "Component b"
+
+    stage-component-c:
+        needs: starting-point
+        runs-on: ubuntu-latest
+        steps:
+            - name: Component c
+              run: echo "Component c"
+
+
+        
