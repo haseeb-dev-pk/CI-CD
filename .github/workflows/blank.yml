@@ -34,7 +34,7 @@ jobs:
 
     produce-artifacts:
         needs: [stage-component-a, stage-component-b, stage-component-c]
-        runs-on: untu-latest
+        runs-on: ubuntu-latest
         steps:
             - name: produce artifacts
               run: echo "produce artifacts"
@@ -47,7 +47,7 @@ jobs:
               run: echo "Deploy Application"
 
     Rolling-back:
-        needs: Deploy-Application
+        needs: produce-artifacts
         runs-on: ubuntu-latest
         if:
             failure()
