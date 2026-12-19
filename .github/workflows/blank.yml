@@ -40,8 +40,7 @@ jobs:
             - name: Produce artifacts
               run: |
                 echo "Producing artifacts"
-                exit 1
-
+                
     Deploy-Application:
         needs: produce-artifacts
         runs-on: ubuntu-latest
