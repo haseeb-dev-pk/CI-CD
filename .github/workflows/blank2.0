@@ -1,0 +1,45 @@
+name: 2nd Practice
+on:
+  push:
+    branches:
+      - main
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: UI Build
+        run: echo"UI Build"
+      - name: Backend Build
+        run: ls -lah
+      - name: Engine Build
+        run: mkdir -p DevOps
+  Deploy-to-Dev-Tenant-1:
+    needs: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: IB Planning Deployment
+        run: pwd
+  Deploy-to-Dev-Tenant-2:
+    needs: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: IB Planning Deployment
+        run: whoami
+  Deploy-to-QA-Tenant-1:
+    needs: Deploy-to-Dev-Tenant-1
+    runs-on: ubuntu-latest
+    steps:
+      - name: IB Planning Deployment
+        run: echo"Testing1"
+  Deploy-to-QA-Tenant-2:
+    needs: Deploy-to-Dev-Tenant-2
+    runs-on: ubuntu-latest
+    steps:
+      - name: IB Planning Deployment
+        run: echo"Testing2"
+  Deploy-to-Production-Tenant-1:
+    needs: Deploy-to-QA-Tenant-1
+    runs-on: ubuntu-latest
+    steps:
+      - name: IB Planning Deployment
+        run: echo"Production"
